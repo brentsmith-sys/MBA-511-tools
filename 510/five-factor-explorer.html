@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Five Factors at Work: An Explorer for Leaders · MGMT 510</title>
+<style>
+:root{--navy:#00205B;--blue:#0A509E;--sky:#9FDDF9;--card:#EEF3F8;--first:#F6F9FC;--line:#C9D9E8;--grey:#6B6C70;--ink:#232326;--serif:Cambria,Georgia,'Times New Roman',serif;--sans:Lato,'Helvetica Neue',Calibri,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 16px 32px;font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.55;background:#fff}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);color:var(--navy);margin:0}
+.top{border-bottom:3px solid var(--sky);padding-bottom:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:bold}
+.top h1{font-size:26px}
+.lede{margin:0 0 16px;color:#3D3E42}
+.map{border:1px solid var(--line);border-radius:10px;padding:14px 16px 10px;background:var(--first)}
+.maphead{display:grid;grid-template-columns:200px 1fr 1fr 1fr;gap:6px;font-size:12px;color:var(--grey);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.maphead span{text-align:center}
+.row{display:grid;grid-template-columns:200px 1fr 1fr 1fr;gap:6px;align-items:stretch;margin:0 0 6px}
+.fname{all:unset;cursor:pointer;font-family:var(--serif);font-size:17px;color:var(--navy);font-weight:bold;padding:8px 6px;border-radius:6px;display:flex;align-items:center;gap:8px}
+.fname:hover,.fname:focus-visible{background:var(--card)}
+.fname:focus-visible,.zone:focus-visible,.seg button:focus-visible,.navbtn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.badge{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;text-align:center;line-height:26px;font-size:14px;font-family:var(--sans);flex:none}
+.zone{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 8px;font:inherit;font-size:13px;color:#3D3E42;cursor:pointer;text-align:center;line-height:1.3;transition:background .15s,border-color .15s}
+.zone:hover{border-color:var(--blue);background:var(--card)}
+.zone.mid{background:repeating-linear-gradient(135deg,#fff 0 6px,var(--first) 6px 12px)}
+.zone.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.hint{font-size:13px;color:var(--grey);margin:6px 0 0}
+.panel{margin-top:18px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.phead{background:var(--navy);color:#fff;padding:16px 20px}
+.phead h2{color:#fff;font-size:24px}
+.phead .alias{color:var(--sky);font-size:14px;margin-top:2px}
+.phead p{margin:8px 0 0;font-size:16px;line-height:1.55}
+.facets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.facets span{background:rgba(159,221,249,.18);border:1px solid var(--sky);color:#fff;border-radius:12px;padding:1px 10px;font-size:13px}
+.pbody{padding:16px 20px 18px}
+.seg{display:flex;border:1px solid var(--navy);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.seg button{flex:1;border:0;background:#fff;color:var(--navy);font:inherit;font-size:15px;padding:9px 6px;cursor:pointer;border-left:1px solid var(--navy)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border-radius:8px;padding:12px 14px}
+.box h3{font-size:17px;margin-bottom:6px}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:0 0 6px}
+.str{background:var(--first);border-left:6px solid var(--blue)}
+.rsk{background:#FFF;border:1px solid var(--line);border-left:6px solid var(--navy)}
+.looks{margin:0 0 12px;font-size:15px;color:#3D3E42}
+.looks strong{color:var(--navy)}
+.avg{background:var(--card);border-radius:8px;padding:14px 16px}
+.avg h3{font-size:18px;margin-bottom:6px}
+.avg ul{margin:6px 0 0;padding-left:20px}
+.avg li{margin:0 0 8px}
+.ev{display:grid;grid-template-columns:1fr 270px;gap:16px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.ev p{margin:0;font-size:14px;color:#3D3E42}
+.bars{font-size:12px;color:var(--grey)}
+.bar{display:grid;grid-template-columns:128px 1fr 30px;gap:6px;align-items:center;margin:2px 0}
+.bar .t{height:9px;background:var(--card);border-radius:5px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--line)}
+.bar.me .t i{background:var(--navy)}
+.bar.me{color:var(--navy);font-weight:bold}
+.ask{margin-top:14px;border:2px solid var(--navy);border-radius:8px;padding:12px 16px}
+.ask h3{font-size:16px;margin-bottom:4px}
+.ask p{margin:0}
+.navrow{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.navbtn{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:6px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.navbtn:hover{border-color:var(--blue);background:var(--card)}
+.foot{font-size:12px;color:var(--grey);margin-top:16px}
+.sr{position:absolute;left:-9999px}
+@media (max-width:640px){
+ .maphead{grid-template-columns:110px 1fr 1fr 1fr}.row{grid-template-columns:110px 1fr 1fr 1fr}
+ .fname{font-size:15px}.badge{display:none}.cols,.ev{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){.pbody>*{animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <div><div class="eyebrow">MGMT 510 · Session 1 · Step 1.4</div><h1>The five factors at work</h1></div>
+ </div>
+ <p class="lede">Each factor is a range, not a grade. Pick a factor, then look at what leaders at each end tend to bring, what it can cost them, and when a score in the middle may not be enough. Nothing you click here is saved or sent anywhere.</p>
+
+ <div class="map" role="group" aria-label="Choose a factor and a score range">
+  <div class="maphead" aria-hidden="true"><span></span><span>Lower</span><span>Middle</span><span>Higher</span></div>
+  <div id="rows"></div>
+  <p class="hint">Click a factor name for its definition, or a range to go straight to it. Ranges are relative to the manager norms in your report.</p>
+ </div>
+
+ <section class="panel" id="panel" aria-live="polite">
+  <div class="phead">
+   <h2 id="pname"></h2>
+   <div class="alias" id="palias"></div>
+   <p id="pdef"></p>
+   <div class="facets" id="pfacets" aria-label="What it includes"></div>
+  </div>
+  <div class="pbody">
+   <div class="seg" role="group" aria-label="Score range">
+    <button type="button" data-z="low">Lower scores</button>
+    <button type="button" data-z="mid">When average isn't enough</button>
+    <button type="button" data-z="high">Higher scores</button>
+   </div>
+   <div id="content"></div>
+   <div class="ev">
+    <p id="evtext"></p>
+    <div class="bars" id="bars" aria-hidden="true"></div>
+   </div>
+   <div class="ask"><h3>Ask yourself</h3><p id="ask"></p></div>
+   <div class="navrow">
+    <button type="button" class="navbtn" id="prev"></button>
+    <button type="button" class="navbtn" id="next"></button>
+   </div>
+  </div>
+ </section>
+ <p class="foot">Correlations are the overall relationships with leadership reported by Judge, Bono, Ilies and Gerhardt (2002), corrected for measurement error, across emergence and effectiveness. They are averages across many studies and settings: real, but modest, and none of them describes you. Curvilinear findings: Le and colleagues (2011). Overuse: Kaplan and Kaiser. Rice Business · MGMT 510.</p>
+</div>
+
+<script>
+const F=[
+{key:"E",name:"Extraversion",alias:"How you draw energy from people and activity",
+ def:"Extraversion is the pull toward people, activity and attention: being sociable, assertive, talkative and energized by interaction. Lower scorers are not shy so much as self-contained; they recharge alone and speak when they have something to say.",
+ facets:["Sociability","Assertiveness","Energy","Talkativeness","Positive emotion"],
+ high:{looks:"Speaks early and often, enjoys a room, puts ideas forward with energy.",
+  s:["Emerges as a leader quickly; groups tend to grant leadership to people who speak up","Energizes a team and makes a change feel possible","Comfortable with visibility: town halls, networking, representing the team"],
+  r:["Fills the airtime, so quieter people's ideas go unheard","Thinks out loud, and others hear decisions that were only ideas","Mistakes enthusiasm in the room for agreement","Less effective with proactive teams who want to be heard (Grant, Gino and Hofmann, 2011)"]},
+ low:{looks:"Listens first, prefers one-on-one, speaks when there is something to say.",
+  s:["Gives others room; proactive teams often do better under quieter leaders","Listens closely and remembers what people said","Calm, deliberate presence in meetings"],
+  r:["Under-claims: others may not grant leadership they don't see being claimed","Under-visible with senior leaders and peers","Holds views back until the decision is made","Can read as disengaged when the team needs energy"]},
+ mid:{intro:"A middle score usually means flexibility: you can turn up or down depending on the moment. One study of sales staff found the middle did best (Grant, 2013). But flexibility is a capability, not a default, and some roles demand an end of the range.",
+  when:["The role runs on sustained visibility: leading a change, external representation, a large team you rarely see one-on-one. Turning up once is easy; doing it every day is not.","The role runs on sustained listening: a team of experts or a proactive team that needs space more than direction.","Under pressure you may fall back to whichever end is more natural. Your pressure incidents in step 1.5 will show which.","Observers may not read a clear signature, so they rely on the last meeting they saw."]},
+ r:.31,
+ ask:"In your last team meeting, who spoke most, and who said the most useful thing? Were they the same person?"},
+{key:"A",name:"Agreeableness",alias:"How you balance others' interests and your own",
+ def:"Agreeableness is concern for cooperation and for other people's interests: trusting, warm, modest and accommodating. Lower scorers are more skeptical and competitive, and more willing to put a task or a standard ahead of a relationship.",
+ facets:["Trust","Warmth","Cooperation","Modesty","Accommodation"],
+ high:{looks:"Builds relationships easily, looks for agreement, wants people to be okay.",
+  s:["Builds trust and the safety people need to speak up","People want to work for them; often a strong coach","Collaborates well across units without authority"],
+  r:["Avoids conflict and delays hard feedback","Slow to act on poor performance, which the rest of the team notices","Says yes too often: the manager who can't say no","Decisions bend toward whoever pushes hardest"]},
+ low:{looks:"Candid, skeptical, comfortable with disagreement and tough calls.",
+  s:["Makes hard decisions and delivers hard messages","Protects standards and challenges groupthink","Negotiates firmly for the team"],
+  r:["Seen as abrasive or self-interested, so trust erodes","People stop bringing bad news","Relationship problems are the most common theme in derailment studies","Wins the argument and loses the team"]},
+ mid:{intro:"Agreeableness has the weakest overall link to who emerges as a leader, yet it shapes what it feels like to work for you more than almost anything else. A middle score lets you be both warm and candid. The question is whether you are both at the right moments.",
+  when:["The role requires routine hard calls: a turnaround, performance problems, cost cuts. Candor has to become a habit, not something you rise to occasionally.","The role is mostly about holding a coalition together without authority, where warmth and trust are the only currency.","Your observers may describe you very differently depending on whether they saw you under pressure. Check the Disagreement Audit in step 1.6.","Average warmth can still read as cold in a team used to a very warm predecessor, and the reverse."]},
+ r:.08,
+ ask:"Think of the last piece of hard feedback you needed to give. How long did you wait, and why?"},
+{key:"C",name:"Conscientiousness",alias:"How you organize, commit and follow through",
+ def:"Conscientiousness is the drive to be organized, dependable and achievement-oriented: planning ahead, keeping commitments and holding high standards. Lower scorers are more flexible and spontaneous, and more comfortable with loose ends.",
+ facets:["Orderliness","Dependability","Achievement striving","Self-discipline","Deliberation"],
+ high:{looks:"Plans, follows through, sets high standards and keeps them.",
+  s:["Trusted with execution; commitments get kept","Sets clear standards and expectations","Thorough preparation, fewer surprises"],
+  r:["Perfectionism and micromanagement: it's faster to do it myself","Rigid when plans change","Overwork, and the expectation that others will match it","For some jobs, more stops helping and starts to hurt (Le and colleagues, 2011)"]},
+ low:{looks:"Flexible, improvises, comfortable with ambiguity and mess.",
+  s:["Adapts quickly when plans fall apart","Comfortable in early-stage, undefined work","Doesn't let process get in the way of progress"],
+  r:["Missed commitments erode credibility fast","The team ends up carrying the follow-through","Shifting priorities leave people unsure what matters","Details that matter get missed"]},
+ mid:{intro:"Most people think of a middle score here as perfectly adequate, and in many roles it is. But conscientiousness is the factor others most often assume, and notice only when it fails.",
+  when:["Safety-critical, regulated or operations-heavy work, which at Horizon Ridge is most of the company. Reliability is assumed, and one lapse costs more than many successes earn.","When other people's work depends on your commitments. As your span grows, your follow-through becomes their schedule.","Moving into a role with more freedom and less structure: the external discipline is gone, and average self-discipline may not fill the gap.","The fix is often a system rather than a personality change: checklists, a deputy, standing reviews."]},
+ r:.28,
+ ask:"What commitment did you make in the last month that someone else was counting on? Did it happen when you said it would?"},
+{key:"S",name:"Emotional Stability",alias:"How you respond to stress and setbacks (the opposite of neuroticism)",
+ def:"Emotional Stability is the tendency to stay calm, even-tempered and resilient under stress. Lower scorers feel worry, frustration and pressure more intensely, and are more vigilant to threats.",
+ facets:["Calm","Even temper","Resilience","Self-assurance","Steadiness under pressure"],
+ high:{looks:"Steady under pressure, recovers quickly, rarely rattled.",
+  s:["A calming presence in a crisis; teams take their emotional cues from the leader","Takes criticism without defensiveness","Sustains performance under long periods of pressure"],
+  r:["May underreact to real threats","Can seem detached when others are struggling","Misses the signs of stress in the team","Like conscientiousness, more is not always better (Le and colleagues, 2011)"]},
+ low:{looks:"Feels pressure intensely, anticipates what could go wrong.",
+  s:["Vigilant: spots risks others miss","Takes problems seriously and prepares for them","Often empathetic to others under strain"],
+  r:["Moods ripple through the team","Defensive in response to feedback","Volatile under pressure, which is where many derailers appear","Decisions driven by anxiety rather than evidence"]},
+ mid:{intro:"A middle score usually means you are steady most of the time and rattled some of the time. That is normal. The question is what rattles you, and who sees it.",
+  when:["Chronic high pressure or crisis leadership, where the team watches your face for clues about how worried to be.","Roles with constant public scrutiny, where a single visible flash of frustration travels further than many calm days.","When your pressure incidents in step 1.5 show a pattern. The trigger matters more than the score.","Others often see your stress before you do. Compare your own rating with your observers' in step 1.6."]},
+ r:.24,
+ ask:"What does the team see on your face when a deadline slips? Would they say the same thing you would?"},
+{key:"O",name:"Curiosity",alias:"How open you are to ideas and change (Intellect or Imagination in the IPIP)",
+ def:"Curiosity is openness to ideas, imagination and new experience: interest in how things work, appetite for novelty and comfort with change. Lower scorers are more practical and conventional, and prefer what is proven.",
+ facets:["Imagination","Interest in ideas","Openness to change","Love of learning","Big-picture thinking"],
+ high:{looks:"Full of ideas, drawn to new approaches, quick to learn.",
+  s:["Generates and welcomes new ideas","Sees the big picture and makes strategic connections","Adapts to change and new roles, and learns fast"],
+  r:["Chases novelty and starts more than they finish","Bored by execution, so the team carries it","Changes direction often enough to exhaust people","Ideas outrun the team's capacity"]},
+ low:{looks:"Practical, focused on what works, wary of untested ideas.",
+  s:["Grounded and consistent, and gets things done","Protects processes that work","Skeptical of fads, which saves the team from many of them"],
+  r:["Resists change and dismisses new ideas","Struggles in a new role that needs a new way of working","Holds on to what worked before: the engineer who keeps engineering","Can stall a team that needs to adapt"]},
+ mid:{intro:"A middle score means you can be open or practical as the situation calls for. Curiosity matters most at transitions, which is exactly when a leader's old identity is most tempting.",
+  when:["Moving into a new kind of role, from expert to manager or from manager to manager of managers, where what made you successful is no longer the job.","Leading a change, where you have to sell the new before others can see it.","Innovation or strategy roles, where the job is to see what others don't yet.","Stable operations can reward a practical bent, so watch whether your role has changed while your habits haven't."]},
+ r:.24,
+ ask:"What did you do well in your last role that you are still doing, even though your current role needs something else?"}
+];
+const Z={low:"Lower",mid:"Middle",high:"Higher"};
+let cur=0,zone="high";
+const rows=document.getElementById("rows");
+F.forEach((f,i)=>{
+ const r=document.createElement("div");r.className="row";
+ const b=document.createElement("button");b.type="button";b.className="fname";
+ b.innerHTML=`<span class="badge" aria-hidden="true">${f.key}</span>${f.name}`;
+ b.onclick=()=>show(i,zone);r.appendChild(b);
+ ["low","mid","high"].forEach(z=>{
+  const zb=document.createElement("button");zb.type="button";zb.className="zone"+(z==="mid"?" mid":"");
+  zb.dataset.i=i;zb.dataset.z=z;
+  zb.textContent=z==="mid"?"When average isn't enough":(z==="low"?f.low.looks.split(",")[0]:f.high.looks.split(",")[0]);
+  zb.setAttribute("aria-label",`${f.name}: ${z==="mid"?"when average isn't enough":Z[z].toLowerCase()+" scores"}`);
+  zb.onclick=()=>show(i,z);r.appendChild(zb);
+ });
+ rows.appendChild(r);
+});
+function li(a){return a.map(x=>`<li>${x}</li>`).join("")}
+function show(i,z,focus){
+ cur=i;zone=z;const f=F[i];
+ document.getElementById("pname").textContent=f.name;
+ document.getElementById("palias").textContent=f.alias;
+ document.getElementById("pdef").textContent=f.def;
+ document.getElementById("pfacets").innerHTML=f.facets.map(x=>`<span>${x}</span>`).join("");
+ document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.z===z));
+ document.querySelectorAll(".zone").forEach(b=>{const on=+b.dataset.i===i&&b.dataset.z===z;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ const c=document.getElementById("content");
+ if(z==="mid"){
+  c.innerHTML=`<div class="avg"><h3>When an average ${f.name.toLowerCase()} score may not be enough</h3><p style="margin:0">${f.mid.intro}</p><ul>${li(f.mid.when)}</ul></div>`;
+ }else{
+  const d=f[z];
+  c.innerHTML=`<p class="looks"><strong>${Z[z]} scorers often look like this:</strong> ${d.looks}</p>
+  <div class="cols"><div class="box str"><h3>Strengths for a leader</h3><ul>${li(d.s)}</ul></div>
+  <div class="box rsk"><h3>Risks when overplayed</h3><ul>${li(d.r)}</ul></div></div>`;
+ }
+ const rank=[...F].sort((a,b)=>b.r-a.r).findIndex(x=>x===f)+1;
+ document.getElementById("evtext").innerHTML=`<strong style="color:var(--navy)">What the research says.</strong> Across many studies, ${f.name.toLowerCase()} correlates about ${f.r.toFixed(2).replace("0.",".")} with leadership, ${["the strongest","the second strongest","tied for third","tied for third","the weakest"][rank-1]} of the five. That is a tendency across thousands of people, not a verdict on anyone, and the link differs for who emerges as a leader and who leads well.`;
+ document.getElementById("bars").innerHTML=F.map(x=>`<div class="bar${x===f?" me":""}"><span>${x.name}</span><span class="t"><i style="width:${x.r/.35*100}%"></i></span><span>${x.r.toFixed(2).replace("0.",".")}</span></div>`).join("");
+ document.getElementById("ask").textContent=f.ask;
+ const p=F[(i+4)%5],n=F[(i+1)%5];
+ const pb=document.getElementById("prev"),nb=document.getElementById("next");
+ pb.textContent="← "+p.name;nb.textContent=n.name+" →";
+ pb.onclick=()=>show((i+4)%5,zone);nb.onclick=()=>show((i+1)%5,zone);
+}
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>show(cur,b.dataset.z));
+show(0,"high");
+</script>
+</body>
+</html>
