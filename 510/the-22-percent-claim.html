@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>The 22 Percent Claim · MGMT 510</title>
+<style>
+:root{--navy:#00205B;--blue:#0A509E;--sky:#9FDDF9;--card:#EEF3F8;--first:#F6F9FC;--line:#C9D9E8;--grey:#5C5E63;--ink:#232326;--glow:#FFE3A3;--serif:Cambria,Georgia,'Times New Roman',serif;--sans:Lato,'Helvetica Neue',Calibri,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding:18px 16px 32px;font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.55;background:#fff}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);color:var(--navy);margin:0;line-height:1.2}
+.top{border-bottom:3px solid var(--sky);padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.top p{margin:0;color:var(--blue);font-size:14px}
+.top h1{font-size:27px}
+.steps{list-style:none;display:flex;gap:6px;margin:0;padding:0}
+.steps li{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);color:var(--grey);text-align:center;line-height:26px;font-size:14px;font-weight:bold}
+.steps li.done{background:var(--blue);border-color:var(--blue);color:#fff}
+.steps li.now{background:var(--navy);border-color:var(--navy);color:#fff;outline:3px solid var(--sky)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}
+.side{position:sticky;top:12px}
+@media(max-width:780px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+/* the vendor's page */
+.offer{background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,32,91,.13);padding:16px 18px;position:relative}
+.offer .brand{display:flex;align-items:center;gap:8px;color:#7A2E3A;font-weight:bold;font-size:15px;margin:0 0 8px}
+.offer .brand i{width:16px;height:16px;background:#7A2E3A;transform:rotate(45deg);display:inline-block}
+.offer .big{font-size:58px;line-height:1;color:#7A2E3A;font-weight:bold;margin:0;letter-spacing:-.02em}
+.offer blockquote{margin:6px 0 0;font-size:17px;line-height:1.4}
+.notes{list-style:none;margin:12px 0 0;padding:0}
+.notes li{border-top:1px solid var(--line);padding:7px 0 7px 26px;font-size:14px;line-height:1.4;position:relative;color:var(--navy)}
+.notes li b{position:absolute;left:0;top:7px;width:19px;height:19px;border-radius:50%;background:var(--navy);color:#fff;text-align:center;font-size:12px;line-height:19px}
+.conf{margin-top:18px}
+.conf h2{font-size:17px;margin-bottom:4px}
+.conf svg{width:100%;height:auto;display:block;overflow:visible}
+.conf p{margin:4px 0 0;font-size:13px;color:var(--grey)}
+/* main column */
+.mail{background:var(--first);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:14px 0}
+.mail .from{margin:0 0 6px;font-size:14px;color:var(--grey);border-bottom:1px solid var(--line);padding-bottom:6px}
+.mail p:last-child{margin:0;font-family:var(--serif);font-size:20px;color:var(--navy)}
+main h2{font-size:29px;margin:0 0 10px}
+main h2:focus,main h3:focus{outline:none}
+main p{margin:0 0 12px}
+fieldset{border:2px solid var(--navy);border-radius:8px;padding:12px 18px 16px;margin:18px 0}
+legend{font-family:var(--serif);font-weight:bold;color:var(--navy);font-size:19px;padding:0 6px;line-height:1.3}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:6px;margin:8px 0 0;cursor:pointer}
+.opt:hover{border-color:var(--blue);background:var(--first)}
+.opt:has(input:checked){border-color:var(--navy);background:var(--card)}
+.opt input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:var(--navy)}
+.opt small{display:block;color:var(--grey);font-size:14px}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+label.q{display:block;font-weight:bold;margin:12px 0 4px}
+textarea{width:100%;font:inherit;border:1px solid #7D8CA0;border-radius:6px;padding:9px 11px;min-height:54px;resize:vertical}
+textarea.big{min-height:104px;font-family:var(--serif);font-size:18px}
+.slide{display:flex;align-items:center;gap:16px;margin-top:6px}
+.slide input{flex:1;height:34px;accent-color:var(--navy)}
+.slide output{font-family:var(--serif);font-size:32px;color:var(--navy);width:70px;text-align:right;line-height:1}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--grey);margin-right:86px}
+button.go{background:var(--navy);color:#fff;border:2px solid var(--navy);border-radius:6px;font:bold 17px var(--sans);padding:11px 24px;cursor:pointer;min-height:44px}
+button.go:hover{background:var(--blue);border-color:var(--blue)}
+button.alt{background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:6px;font:bold 16px var(--sans);padding:9px 20px;cursor:pointer;min-height:44px}
+button.txt{background:none;border:0;color:var(--blue);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;padding:6px 0;min-height:32px}
+.need{color:#9B1C1C;font-weight:bold;margin:10px 0 0;min-height:0}
+.said{background:var(--card);border-radius:6px;padding:9px 14px;margin:16px 0;font-size:15px}
+.said strong{color:var(--navy)}
+.reveal{border-top:3px solid var(--sky);padding-top:14px;margin-top:18px}
+.reveal h3{font-size:22px;margin-bottom:8px}
+@media(prefers-reduced-motion:no-preference){.reveal,.enter{animation:up .35s ease}@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 14px}
+th{background:var(--navy);color:#fff;text-align:left;padding:7px 10px}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.scroll{overflow-x:auto}
+.bar{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.bar div{display:flex;align-items:center;gap:8px;font-weight:bold;color:var(--navy)}
+.bar i{display:block;height:24px;background:var(--navy);border-radius:2px;flex:none}
+.bar.last i{background:#7A2E3A}
+@media(max-width:480px){.bar{grid-template-columns:104px 1fr}.offer .big{font-size:48px}main h2{font-size:25px}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+@media(max-width:560px){.pair{grid-template-columns:1fr}}
+figure{margin:0;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+figcaption{font-weight:bold;color:var(--navy);font-size:15px;line-height:1.35}
+figure svg{width:100%;height:auto;display:block}
+.src{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:10px 0}
+.src h3{font-size:18px;margin-bottom:4px}
+.src p{margin:0}
+.facts{margin:0 0 12px;padding-left:22px}.facts li{margin-bottom:6px}
+.resp{background:var(--navy);color:#fff;border-radius:10px;padding:20px 24px;margin:20px 0}
+.resp h3{color:#fff;font-size:22px;margin-bottom:8px}
+.resp p{font-family:var(--serif);font-size:18px;line-height:1.55}
+.resp p.sm{font-family:var(--sans);font-size:14px;color:var(--sky);margin:0 0 10px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media(max-width:560px){.vs{grid-template-columns:1fr}}
+.vs div{background:var(--card);border-radius:8px;padding:12px 16px}
+.vs h3{font-size:16px;margin-bottom:4px}
+.vs p{margin:0;overflow-wrap:anywhere}
+.save{border:2px solid var(--navy);border-radius:8px;padding:16px 20px;margin:20px 0}
+.save h3{font-size:20px;margin-bottom:6px}
+.save pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--first);border:1px solid var(--line);border-radius:6px;padding:12px;font:14px/1.5 var(--sans);max-height:240px;overflow:auto}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--grey);margin-top:26px;border-top:1px solid var(--line);padding-top:8px;align-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top">
+  <div><p>MGMT 510 · Evidence primer</p><h1>The 22 Percent Claim</h1></div>
+  <ol class="steps" id="steps" aria-label="Progress through the six questions"></ol>
+ </header>
+ <div class="grid">
+  <main id="main"></main>
+  <aside class="side" aria-label="The claim and your confidence">
+   <div class="offer">
+    <p class="brand"><i aria-hidden="true"></i>Talverro</p>
+    <p class="big" aria-hidden="true">22%</p>
+    <blockquote>“Research shows that Lead Forward raises team performance by 22 percent.”</blockquote>
+    <ul class="notes" id="notes" aria-label="What you know so far"></ul>
+   </div>
+   <div class="conf" id="conf"></div>
+  </aside>
+ </div>
+ <div class="foot"><span>This page collects no data. Your answers stay in this browser until you copy or download them. All companies, people and figures are fictional, except the published review in Question 5.</span><button class="txt" id="reset" type="button">Start over</button></div>
+</div>
+<script>
+{
+const KEY='mgmt510-22-percent-v1';
+const Q=['What is the claim?','Where did the evidence come from?','Compared with what?','What was measured?','Has anyone else found it?','Does it justify acting here?'];
+const NOTES=['The footnote describes a change. It doesn’t show a cause.','About 19 of every 100 managers offered the program are in the number.','Managers who never enrolled improved too.','Managers rated their own teams. Repeat visits improved half a point more than in the comparison group.','Training often works. The one independent study of this program was small.','Half a point could be worth about $3.3 million a year.'];
+const DEC={fund:'Fund it for everyone',no:'Turn it down',test:'Test it first'};
+const KIND={desc:['Description','Ratings were higher after the program.'],assoc:['Association','Managers who took the program had higher ratings than those who didn’t.'],pred:['Prediction','If we know who took the program, we can forecast whose teams will do better.'],cause:['Cause','The program made the teams better.'],rec:['Recommendation','You should buy the program.']};
+const SRC={ai:'The AI assistant’s answer',uni:'The university study',rev:'The published review'};
+const fresh=()=>({at:0,a:{},c:[]});
+let S=fresh();
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.c)&&v.a)S=v}catch(e){}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* building blocks */
+const radios=(name,legend,opts)=>`<fieldset><legend>${legend}</legend>${Object.entries(opts).map(([k,v])=>`<label class="opt"><input type="radio" name="${name}" value="${k}"><span>${Array.isArray(v)?`<strong>${v[0]}</strong><small>${v[1]}</small>`:v}</span></label>`).join('')}</fieldset>`;
+const checks=(name,legend,opts)=>radios(name,legend,opts).replaceAll('type="radio"','type="checkbox"');
+const slider=(name,legend,val,lo,hi)=>`<fieldset><legend>${legend}</legend><div class="slide"><input type="range" min="0" max="100" step="1" name="${name}" value="${val}" aria-label="${legend.replace(/<[^>]+>/g,'')}"><output>${val}</output></div><div class="ends" aria-hidden="true"><span>${lo}</span><span>${hi}</span></div></fieldset>`;
+const text=(name,label,big)=>`<label class="q" for="${name}">${label}</label><textarea id="${name}" name="${name}"${big?' class="big"':''}></textarea>`;
+const said=t=>`<p class="said"><strong>You answered:</strong> ${t}</p>`;
+const confAsk=i=>slider('conf',i?'How confident are you now?':'How confident are you that Lead Forward would make Services crews perform better?',S.c.length?S.c[S.c.length-1]:50,'0, no confidence','100, certain');
+
+const change=(title,unit,lo,hi,f,n)=>{const y=v=>150-(v-lo)/(hi-lo)*120,t=v=>unit?v.toFixed(1)+'%':v.toFixed(1),up=f[1]>n[1];
+ return `<figure><figcaption>${title}</figcaption><svg viewBox="0 0 336 178" role="img" aria-label="Finished the program: ${t(f[0])} before, ${t(f[1])} after. Never enrolled: ${t(n[0])} before, ${t(n[1])} after."><line x1="52" x2="200" y1="155" y2="155" stroke="#C9D9E8"/>
+ <path d="M60 ${y(n[0])} L190 ${y(n[1])}" stroke="#5F738D" stroke-width="3" stroke-dasharray="7 5"/><path d="M60 ${y(f[0])} L190 ${y(f[1])}" stroke="#00205B" stroke-width="4"/>
+ <circle cx="60" cy="${y(n[0])}" r="4.5" fill="#5F738D"/><circle cx="190" cy="${y(n[1])}" r="4.5" fill="#5F738D"/><circle cx="60" cy="${y(f[0])}" r="5.5" fill="#00205B"/><circle cx="190" cy="${y(f[1])}" r="5.5" fill="#00205B"/>
+ <g font-size="14" font-family="Lato,Arial,sans-serif"><text x="50" y="${y(f[0])+(f[0]<n[0]?14:-4)}" text-anchor="end" font-weight="bold" fill="#00205B">${t(f[0])}</text><text x="50" y="${y(n[0])+(f[0]<n[0]?-3:14)}" text-anchor="end" fill="#4A5B73">${t(n[0])}</text>
+ <text x="200" y="${y(f[1])+(up?-1:15)}" font-weight="bold" fill="#00205B">${t(f[1])} finished</text><text x="200" y="${y(n[1])+(up?15:-1)}" fill="#4A5B73">${t(n[1])} not enrolled</text><text x="60" y="173" text-anchor="middle" fill="#4A5B73">Before</text><text x="190" y="173" text-anchor="middle" fill="#4A5B73">After</text></g></svg></figure>`};
+
+/* Screens. Each has ask() and, once saved, the next one follows. need: [field, message]. */
+const V=[
+{q:0,html:()=>`<h2 tabindex="-1">Should we do it?</h2>
+ <p>Aldervane installs, repairs and runs the systems that keep large buildings working. Its Services division has 21,300 people and about 1,400 crew supervisors. You advise the division’s president, Dana Whitfield. This morning she forwarded you a proposal from Talverro, a training company.</p>
+ <div class="mail"><p class="from"><strong>Dana Whitfield</strong> to you · Fwd: Lead Forward proposal</p><p>This looks strong. Should we do it?</p></div>
+ <p>Lead Forward is a three-day program. It costs $3,200 for each supervisor, or $4.48 million for all 1,400. Talverro will take 30 percent off if Whitfield signs for everyone by the end of the month.</p><p>The first page of the proposal says: <strong>“Research shows that Lead Forward raises team performance by 22 percent.”</strong></p>
+ <p>Give your first answer now. Six questions follow, and you can change your mind after each one.</p>
+ ${radios('d0','What would you tell her?',DEC)}${confAsk(0)}`,need:[['d0','Choose what you would tell her.']],conf:1,btn:'Save my first answer'},
+{q:1,html:()=>`<h2 tabindex="-1">1. What is the claim?</h2>
+ <p>Owen Park, an analyst in Whitfield’s office, starts with the wording. A footnote on page 9 of the proposal reads: <strong>“Based on managers surveyed before and after the program.”</strong></p>
+ ${radios('k1','What kind of claim is the headline making?',KIND)}${radios('k2','What kind of claim could the footnote support?',KIND)}`,need:[['k1','Choose a kind of claim for the headline.'],['k2','Choose a kind of claim for the footnote.']]},
+{q:1,rev:1,html:()=>`<h2 tabindex="-1">1. What is the claim?</h2>${said(`the headline is a claim of <strong>${KIND[S.a.k1][0].toLowerCase()}</strong>, and the footnote could support <strong>${KIND[S.a.k2][0].toLowerCase()}</strong>.`)}
+ <div class="reveal"><h3>The headline claims a cause. The footnote supports a description.</h3><p>“Raises” is a causal word, and the proposal is asking you to act on it. A before-and-after survey describes a change. It doesn’t say what produced it.</p></div>${confAsk(1)}`,conf:1},
+{q:2,html:()=>`<h2 tabindex="-1">2. Where did the evidence come from?</h2>
+ <p>Park asks Talverro for the study. It turns out to be Talverro’s own, done at three client companies. The company sends the numbers without fuss.</p>
+ ${slider('e2','Of every 100 managers who were offered the program, about how many do you think are in the 22 percent figure?',S.a.e2??50,'None','All of them')}`},
+{q:2,rev:1,html:()=>`<h2 tabindex="-1">2. Where did the evidence come from?</h2>${said(`about <strong>${S.a.e2}</strong> of every 100.`)}
+ <div class="reveal"><h3>About 19 of every 100</h3><div role="img" aria-label="Of 640 managers offered the program, 240 enrolled, 150 finished and 120 answered both surveys.">${[['Offered the program',640],['Enrolled',240],['Finished',150],['Answered both surveys',120]].map(([l,n],i)=>`<div class="bar${i==3?' last':''}"><span>${l}</span><div><i style="width:${n/640*80}%"></i>${n}</div></div>`).join('')}</div>
+ <p style="margin-top:12px">The 22 percent describes people who volunteered, finished and replied. The 90 who dropped out aren’t in it, and the proposal doesn’t mention them. Talverro’s interest in the result doesn’t make it wrong. It tells you where to look harder.</p></div>${confAsk(1)}`,conf:1},
+{q:3,html:()=>`<h2 tabindex="-1">3. Compared with what?</h2>
+ <p>The other 400 managers never enrolled. The client companies surveyed them as well, at the same two times.</p>
+ ${radios('p3','What do you think happened to their ratings?',{down:'They went down',same:'They stayed about the same',up:'They went up'})}`,need:[['p3','Make a prediction first.']]},
+{q:3,html:()=>`<h2 tabindex="-1">3. Compared with what?</h2>${said({down:'their ratings went down.',same:'their ratings stayed about the same.',up:'their ratings went up.'}[S.a.p3])}
+ <div class="reveal"><h3>Their ratings went up too</h3><div class="scroll"><table><thead><tr><th scope="col">Managers</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Rated “exceeds expectations” the year before</th></tr></thead><tbody><tr><td><strong>Finished the program</strong></td><td>3.2</td><td>3.9</td><td>58% of all who enrolled</td></tr><tr><td><strong>Never enrolled</strong></td><td>3.3</td><td>3.6</td><td>31%</td></tr></tbody></table></div>
+ <p>Ratings are on a five-point scale. All three companies had paid a bonus between the two surveys.</p></div>
+ ${checks('w3','Which of these could account for some of the results? Choose every one that could.',{prog:'The program worked.',strong:'Stronger managers volunteered.',drop:'Managers who weren’t improving dropped out.',bonus:'The bonus lifted everyone.'})}`,need:[['w3','Choose at least one explanation.']]},
+{q:3,rev:1,html:()=>`<h2 tabindex="-1">3. Compared with what?</h2>${said(`you chose <strong>${S.a.w3.length} of the 4</strong> explanations.`)}
+ <div class="reveal"><h3>All four could be true</h3><p>The bonus may explain why everyone went up, but not why one group went up more. The other three might. Nothing in the file can separate them, because managers chose for themselves whether to take part.</p></div>${confAsk(1)}`,conf:1},
+{q:4,html:()=>`<h2 tabindex="-1">4. What was measured?</h2>
+ <p>Park asks what “team performance” means. It was one survey item, <strong>“My team performs well,”</strong> and the managers answered it about their own teams. Going from 3.2 to 3.9 is where the 22 percent comes from.</p>
+ <p>The clients also tracked something Talverro left out of the proposal: repeat visits, the share of jobs a crew has to go back and fix.</p>
+ <div class="pair">${change('Managers’ ratings of their own teams, from 1 to 5','',1,5,[3.2,3.9],[3.3,3.6])}${change('Repeat visits, as a percent of jobs, from zero','%',0,14,[11.0,9.9],[11.2,10.6])}</div>
+ ${radios('m4','How much more did repeat visits fall for managers who finished than for those who never enrolled?',{a:'About 22 percent',b:'1.1 percentage points',c:'0.5 percentage points',d:'They didn’t fall any more'})}`,need:[['m4','Choose an answer.']]},
+{q:4,rev:1,html:()=>`<h2 tabindex="-1">4. What was measured?</h2>${said({a:'about 22 percent.',b:'1.1 percentage points.',c:'0.5 percentage points.',d:'they didn’t fall any more.'}[S.a.m4])}
+ <div class="reveal"><h3>Half a percentage point</h3><p>Repeat visits fell 1.1 points for those who finished and 0.6 for those who never enrolled. The difference is 0.5. With this many teams, the true difference could plausibly lie anywhere from 1.4 points better to 0.4 points worse.</p><p>A rating given by the person who took the course became a “22 percent” gain in performance. The measure that came from the work itself moved much less.</p></div>${confAsk(1)}`,conf:1},
+{q:5,html:()=>`<h2 tabindex="-1">5. Has anyone else found it?</h2><p>Three things arrive on the same afternoon.</p>
+ <div class="src"><h3>An AI assistant’s answer</h3><p>One of Whitfield’s staff asked it about manager training. “Manager training typically improves team performance by 20 to 25 percent.” It gives one link, to Talverro’s website.</p></div>
+ <div class="src"><h3>A university study of Lead Forward</h3><p>Sixty hospital managers were assigned by lottery to take the program now or later. After six months, staff rated the trained managers slightly better at giving feedback. Team results showed no clear difference, though a study this small could miss a modest one.</p></div>
+ <div class="src"><h3>A published review of leadership training</h3><p>Across 335 samples, leadership training improved what people learned, what they did at work and organizational results, on average. How well it worked depended a good deal on how the training was designed and delivered. <a href="https://doi.org/10.1037/apl0000241" target="_blank" rel="noopener">Lacerenza and colleagues, 2017</a></p></div>
+ ${radios('s1','Which one adds nothing new?',SRC)}${radios('s2','Which one tells you most about training in general?',SRC)}${radios('s3','Which one tells you most about Lead Forward?',SRC)}`,need:[['s1','Choose the one that adds nothing new.'],['s2','Choose the one that tells you most about training in general.'],['s3','Choose the one that tells you most about Lead Forward.']]},
+{q:5,rev:1,html:()=>`<h2 tabindex="-1">5. Has anyone else found it?</h2>
+ <div class="reveal"><h3>One echo, one general answer and one direct test</h3><div class="scroll"><table><thead><tr><th scope="col">Question</th><th scope="col">You chose</th><th scope="col">Best answer</th></tr></thead><tbody>${[['Adds nothing new','s1','ai'],['Training in general','s2','rev'],['Lead Forward itself','s3','uni']].map(([l,k,b])=>`<tr><td><strong>${l}</strong></td><td>${SRC[S.a[k]]}</td><td>${SRC[b]}</td></tr>`).join('')}</tbody></table></div>
+ <p>The AI answer is Talverro’s claim coming back in a new voice. The review gives you a good reason to think training can work. The hospital study is the best evidence on this program, and it’s small. Evidence can raise your confidence as well as lower it.</p></div>${confAsk(1)}`,conf:1},
+{q:6,html:()=>`<h2 tabindex="-1">6. Does it justify acting here?</h2><p>Park puts the local facts on one page.</p>
+ <ul class="facts"><li>A Services crew completes about 1,500 jobs a year. A repeat visit costs about $310.</li><li>If Lead Forward cut repeat visits by half a point, that would be worth about <strong>$3.3 million a year</strong>. If the true effect were the worst in the plausible range, repeat visits would rise and cost about <strong>$2.6 million a year</strong>.</li><li>The program costs $4.48 million for everyone, or $3.14 million with the discount.</li><li>Four years ago the division launched a new work-order system nine months late. Two years ago it merged two units and cut jobs. Supervisors have seen programs come and go.</li><li>The discount ends on the 31st.</li></ul>
+ ${radios('d6','What do you recommend now?',DEC)}<div id="plan"></div>`,need:[['d6','Choose your recommendation.']],plan:1,btn:'Save my recommendation'},
+{q:6,html:()=>`<h2 tabindex="-1">Your last word</h2><p>Talverro’s sentence was: “Research shows that Lead Forward raises team performance by 22 percent.”</p>
+ <fieldset><legend>Rewrite the claim</legend>${text('claim','Write the strongest version you could defend to Whitfield, in one or two sentences.',1)}</fieldset>${confAsk(1)}`,need:[['claim','Write your version of the claim first.']],conf:1,btn:'Finish and compare'},
+{q:7,html:()=>{const d=S.a.d0===S.a.d6;return `<h2 tabindex="-1">Where you ended up</h2>
+ <div class="vs"><div><h3>Your first answer</h3><p>${DEC[S.a.d0]}, with confidence at ${S.c[0]}</p></div><div><h3>Your last answer</h3><p>${DEC[S.a.d6]}, with confidence at ${S.c[6]}</p></div></div>
+ <p>${d?'Your recommendation stayed the same. Did your reasons?':'You changed your recommendation. Which question did the most to change it?'} There’s no correct confidence number. What matters is whether yours moved when the evidence did.</p>
+ <div class="vs"><div><h3>Talverro’s claim</h3><p>“Research shows that Lead Forward raises team performance by 22 percent.”</p></div><div><h3>Your claim</h3><p>${esc(S.a.claim)}</p></div></div>
+ <section class="resp" aria-label="Brent Smith’s response"><h3>Brent Smith’s response</h3><p class="sm">Audio coming. Here is the text.</p>
+ <p>Here’s the version I could defend. At three companies, managers who chose Lead Forward and finished it rated their own teams higher afterward. Managers who never took it rated their teams higher too, though by less. We don’t yet know whether the program changes how teams perform.</p>
+ <p>Notice what I didn’t say. I didn’t say it doesn’t work. Good training often does, and half a point fewer repeat visits could pay for the program in under two years. So I wouldn’t turn it down, and I wouldn’t sign by the 31st. I’d let a lottery choose which supervisors go first, and I’d watch repeat visits, not how people feel about their own teams.</p>
+ <p style="margin:0">If your confidence went down and then came back up a little, you were doing it right. This isn’t a course in saying no. It’s a course in knowing how sure to be. You’ll use these six questions in both courses.</p></section>
+ <section class="save" aria-label="Your record"><h3>Submit your record</h3><p>Copy it and paste it into the assignment in Canvas. You can also download a copy to keep.</p><pre tabindex="0" id="rec">${esc(record())}</pre><div class="row"><button class="go" id="copy" type="button">Copy my record</button><button class="alt" id="dl" type="button">Download a copy</button><span id="cf" role="status"></span></div></section>`},end:1}
+];
+const PLAN={test:[['t1','Who goes first, and how would you choose them?'],['t2','Who would you compare them with?'],['t3','What would you measure?'],['t4','What result would convince you?']],fund:[['t1','What in the evidence justifies funding it for everyone?'],['t2','How would you know if it wasn’t working?']],no:[['t1','What in the evidence justifies turning it down?'],['t2','What would make you look again?']]};
+const LAB=['First answer',...Q.map((q,i)=>'After question '+(i+1))];
+function record(){const a=S.a,L=['MGMT 510 · The 22 Percent Claim','','Confidence, 0 to 100',...S.c.map((v,i)=>`  ${LAB[i]}: ${v}`),'',`First recommendation: ${DEC[a.d0]}`,`Final recommendation: ${DEC[a.d6]}`];
+ for(const [k,l] of PLAN[a.d6]||[])L.push(`  ${l} ${a[k]||''}`);
+ L.push('','My version of the claim:',`  ${a.claim}`,'','Answers along the way',`  Headline claim: ${KIND[a.k1][0]}; footnote supports: ${KIND[a.k2][0]}`,`  Estimate of managers in the figure: ${a.e2} of 100`,`  Prediction for managers who never enrolled: ${({down:'went down',same:'stayed the same',up:'went up'})[a.p3]}`,`  Explanations considered: ${a.w3.length} of 4`,`  Extra fall in repeat visits: ${({a:'about 22 percent',b:'1.1 points',c:'0.5 points',d:'none'})[a.m4]}`,`  Adds nothing new: ${SRC[a.s1]}; training in general: ${SRC[a.s2]}; Lead Forward: ${SRC[a.s3]}`);return L.join('\n')}
+
+function side(live){
+ const v=V[S.at],n=S.c.length-1; // notes appear once a question's evidence has been shown
+ const shown=v.end?6:v.q===6&&S.at>=V.length-2?6:v.rev?v.q:Math.max(0,v.q-1);
+ $('#notes').innerHTML=NOTES.slice(0,shown).map((t,i)=>`<li><b aria-hidden="true">${i+1}</b>${t}</li>`).join('');
+ $('#steps').innerHTML=Q.map((q,i)=>{const k=v.q>i+1?'done':v.q===i+1?'now':'';return `<li class="${k}"${k==='now'?' aria-current="step"':''}><span aria-hidden="true">${i+1}</span><span class="sr">Question ${i+1}, ${q}${k==='done'?' Done.':''}</span></li>`}).join('');
+ const p=live==null?S.c:[...S.c,live],x=i=>30+i*38,y=c=>112-c;
+ $('#conf').innerHTML=!p.length?'':`<h2>Your confidence</h2><svg viewBox="0 0 280 140" role="img" aria-label="${S.c.length?'Your confidence so far: '+S.c.map((c,i)=>LAB[i]+' '+c).join(', '):'Your confidence will be drawn here.'}"><g font-family="Lato,Arial,sans-serif" font-size="12" fill="#4A5B73">${[0,50,100].map(c=>`<line x1="26" x2="266" y1="${y(c)}" y2="${y(c)}" stroke="#DCE6F0"/><text x="21" y="${y(c)+4}" text-anchor="end">${c}</text>`).join('')}${['Start',1,2,3,4,5,6].map((l,i)=>`<text x="${x(i)}" y="133" text-anchor="middle">${l}</text>`).join('')}</g><polyline points="${p.map((c,i)=>x(i)+','+y(c)).join(' ')}" fill="none" stroke="#00205B" stroke-width="3" stroke-linejoin="round"/>${p.map((c,i)=>`<circle cx="${x(i)}" cy="${y(c)}" r="5.5" fill="${live!=null&&i===p.length-1?'#fff':'#00205B'}" stroke="#00205B" stroke-width="2.5"/>`).join('')}</svg>${n<0?'':'<p>Start, then after each question</p>'}`;
+}
+function show(focus){
+ const v=V[S.at],m=$('#main');
+ m.innerHTML=`<form class="enter" novalidate>${v.html()}${v.end?'':`<p class="need" role="alert"></p><div class="row"><button class="go" type="submit">${v.btn||(v.conf?'Save and continue':'Lock in my answer')}</button></div>`}</form>`;
+ const f=$('form',m),live=()=>v.conf?+f.elements.conf.value:null;
+ side(live());
+ f.addEventListener('input',e=>{const o=e.target.closest('.slide');if(o)$('output',o).textContent=e.target.value;if(e.target.name==='conf')side(live());$('.need',f)&&($('.need',f).textContent='')});
+ if(v.plan)f.addEventListener('change',e=>{if(e.target.name==='d6'){const old=Object.fromEntries($$('#plan textarea').map(t=>[t.name,t.value]));$('#plan').innerHTML=`<fieldset><legend>${e.target.value==='test'?'Design the test':'Explain your choice'}</legend>${PLAN[e.target.value].map(([k,l])=>text(k,l)).join('')}</fieldset>`;}});
+ f.addEventListener('submit',e=>{e.preventDefault();if(v.end)return;const d=new FormData(f);
+  const need=[...(v.need||[]),...(v.plan&&d.get('d6')?PLAN[d.get('d6')].map(([k])=>[k,'Answer each part before you go on. A sentence is enough.']):[])];
+  for(const [k,msg] of need)if(!String(d.get(k)??'').trim()){$('.need',f).textContent=msg;const el=$(`[name="${k}"]`,f);el&&el.focus();return}
+  for(const k of new Set(d.keys())){if(k==='conf')S.c.push(+d.get(k));else S.a[k]=k==='w3'?d.getAll(k):k==='e2'?+d.get(k):String(d.get(k)).trim()}
+  S.at++;keep();show(true)});
+ if(v.end){const cf=$('#cf');
+  $('#copy').onclick=async()=>{const t=record();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const r=document.createRange();r.selectNodeContents($('#rec'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch(_){}}cf.textContent=ok?'Copied. Now paste it into Canvas.':'Your browser blocked the copy. The text is selected, so press Ctrl+C or Command+C.'};
+  $('#dl').onclick=()=>{const u=URL.createObjectURL(new Blob([record()],{type:'text/plain'})),a=document.createElement('a');a.href=u;a.download='22-percent-claim.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);cf.textContent='Downloaded.'}}
+ if(focus){scrollTo(0,0);$('h2',m).focus({preventScroll:true})}
+}
+let armed=0;
+$('#reset').onclick=e=>{const b=e.currentTarget;if(!armed){armed=1;b.textContent='Erase my answers and start over?';setTimeout(()=>{armed=0;b.textContent='Start over'},5000);return}armed=0;b.textContent='Start over';S=fresh();keep();show(true)};
+try{show(false)}catch(e){S=fresh();keep();show(false)}
+}
+</script>
+</body>
+</html>
